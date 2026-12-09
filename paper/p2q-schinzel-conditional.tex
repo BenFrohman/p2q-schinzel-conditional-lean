@@ -51,7 +51,7 @@ If $f_1,\dots,f_m\in\Z[X]$ are irreducible, have positive leading coefficients, 
 If $f\in\Z[X]$ is irreducible, has positive leading coefficient, and no prime divides $f(n)$ for every integer $n$, then $f(n)$ is prime for infinitely many natural numbers $n$.
 \end{hyp}
 
-Both are open. Hypothesis~H is open for every family with $m\ge2$ (it contains the twin prime conjecture) and for every polynomial of degree $\ge2$. In Lean both are definitions of type \lean{Prop}. A theorem that uses one takes it as a hypothesis \lean{hH : SchinzelH}. There is no \texttt{axiom} declaration anywhere in the repository.
+Both are open. Hypothesis~H contains the twin prime conjecture ($f_1=X$, $f_2=X+2$), and no polynomial of degree $\ge2$ is known to take infinitely many prime values. In Lean both are definitions of type \lean{Prop}. A theorem that uses one takes it as a hypothesis \lean{hH : SchinzelH}. There is no \texttt{axiom} declaration anywhere in the repository.
 
 \section{Unconditional results}
 \begin{theorem}[Local obstruction; \lean{fixedDivisor_finite}]\label{thm:obstruction}

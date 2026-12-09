@@ -3,7 +3,7 @@
   "repo": "BenFrohman/p2q-schinzel-conditional-lean",
   "toolchain": "leanprover/lean4:v4.36.0",
   "semantics": "SchinzelP2q/Semantics.lean",
-  "generatedAtCommit": "unknown",
+  "generatedAtCommit": "bd98a247ec31bc7aece705500856fdc0ba653394",
   "approval": {
     "status": "PENDING AUTHOR APPROVAL",
     "approver": "Benjamin Stanley Frohman (ORCID 0009-0006-7068-3718)",
@@ -16,13 +16,13 @@
   ],
   "paper": {
     "path": "paper/p2q-schinzel-conditional.tex",
-    "sha256": "c04fec64abfe338591c598f56b8c41dd5328097b7c2925ae8566451823dc5306"
+    "sha256": "c3eb4b1aadd2b24f80bb6fa51e486c154f09c8cda0ac1d843a87f759bfa4fe28"
   },
   "openHypotheses": {
     "SchinzelP2q.SchinzelH": "Schinzel's Hypothesis H (open). Named Prop, explicit premise, never an axiom.",
     "SchinzelP2q.Bunyakovsky": "Bunyakovsky's conjecture (open in degree >= 2; degree 1 proved: bunyakovsky_degree_one)."
   },
-  "transcriptionRegionSha256": "926fbea83a9adf62f77693e7f3a55043ab78aeb5a97350c00736be75f6eb6e30",
+  "transcriptionRegionSha256": "3090a7d08879053edccdadac9c3775300e7a58d3b9f4f02dea12c90a0b29411d",
   "entries": [
     {
       "id": "obstruction",

@@ -45,7 +45,7 @@ theorem bunyakovsky_of_schinzelH (hH : SchinzelH) : Bunyakovsky := by
   have hset : primeRealizations (fun _ : Fin 1 => f) =
       {n : ℕ | 0 < f.eval (n : ℤ) ∧ Prime (f.eval (n : ℤ))} := by
     ext n
-    simp only [mem_primeRealizations, Set.mem_setOf_eq, forall_const]
+    simp only [mem_primeRealizations, Set.mem_ofPred_eq, forall_const]
   rw [hset] at h
   exact h
 

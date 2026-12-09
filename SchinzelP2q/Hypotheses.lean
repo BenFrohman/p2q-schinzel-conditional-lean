@@ -15,7 +15,8 @@ this repository; every result that uses one takes it as an explicit argument.
 * `SchinzelH`: **Schinzel's Hypothesis H** (Schinzel–Sierpiński 1958). If `f₁, …, f_m ∈ ℤ[X]` are
   irreducible, have positive leading coefficients, and the product `f₁ ⋯ f_m` has no fixed prime
   divisor, then there are infinitely many natural numbers `n` at which every `fᵢ(n)` is a (positive)
-  prime. Open for every case with `m ≥ 2` or `deg fᵢ ≥ 2`.
+  prime. Open in general: it contains the twin prime conjecture (`X`, `X + 2`), and no polynomial
+  of degree `≥ 2` is known to take infinitely many prime values.
 * `Bunyakovsky`: **Bunyakovsky's conjecture** (1857), the case `m = 1` of Hypothesis H. Open for every
   degree `≥ 2`; the degree-one case is Dirichlet's theorem and is proved in `SchinzelP2q.Dirichlet`.
 
@@ -81,9 +82,7 @@ theorem finite_iff_bounded (S : Set ℕ) : S.Finite ↔ ∃ B : ℕ, ∀ n ∈ S
 theorem not_hasFixedPrimeDivisor_iff {m : ℕ} (f : Fin m → ℤ[X]) :
     ¬ HasFixedPrimeDivisor f ↔
       ∀ ℓ : ℕ, ℓ.Prime → ∃ n : ℤ, ¬ (ℓ : ℤ) ∣ ∏ i, (f i).eval n := by
-  unfold HasFixedPrimeDivisor
-  push_neg
-  rfl
+  simp only [HasFixedPrimeDivisor, not_exists, not_and, not_forall]
 
 /-- The prime realizations, with "positive prime of `ℤ`" read as "a prime of `ℕ`". -/
 theorem primeRealizations_infinite_iff {m : ℕ} (f : Fin m → ℤ[X]) :
