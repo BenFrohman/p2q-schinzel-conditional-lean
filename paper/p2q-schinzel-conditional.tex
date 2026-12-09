@@ -1,0 +1,139 @@
+% Author: Benjamin Stanley Frohman
+% SPDX-License-Identifier: CC-BY-4.0
+% Paper: Copyright (c) 2026 Benjamin Stanley Frohman, CC BY 4.0. Lean code: Apache-2.0.
+% (AI assistance: Grok AI assisted with drafting and review; it is not a co-author.)
+\documentclass[11pt]{article}
+\usepackage{frohman-paper}
+\fancyhf{}\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\footnotesize\copyright\ 2026 B.\,S.~Frohman $\cdot$ paper CC~BY~4.0 $\cdot$ code Apache-2.0}\fancyfoot[R]{\thepage}
+\pagestyle{fancy}
+\fancypagestyle{plain}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}\fancyfoot[L]{\footnotesize\copyright\ 2026 B.\,S.~Frohman $\cdot$ paper CC~BY~4.0 $\cdot$ code Apache-2.0}\fancyfoot[R]{\thepage}}
+\DeclareMathOperator{\rad}{rad}
+
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\small\scshape\color{blue!50!black} Conditional result --- Schinzel's Hypothesis~H and Bunyakovsky's conjecture remain open\par}\vspace{10pt}
+{\LARGE\bfseries Conditional Closure under Schinzel's Hypothesis~H\\ for the Residual Cases of the $p^2q$ Jump Problem\par}\vspace{6pt}
+{\large\itshape A Lean~4 formalization: what holds unconditionally, what is conditional, and what is false\par}\vspace{12pt}
+{\large\scshape Benjamin Stanley Frohman\par}\vspace{2pt}
+{\small ORCID \href{https://orcid.org/0009-0006-7068-3718}{0009-0006-7068-3718}\quad$\cdot$\quad Independent Researcher, Texas, United States\par}\vspace{2pt}
+{\small 9 December 2026\par}
+\end{center}
+
+\begin{abstract}
+The residual cases of the $p^2q$ jump problem reduce to asking when finitely many integer polynomials take prime values simultaneously. This is the subject of Schinzel's Hypothesis~H, and for a single polynomial of Bunyakovsky's conjecture. Both are open. We formalize in Lean~4 and Mathlib the framework of the author's draft of 30 November 2026, ``Finite Box Reduction and Conditional Closure under Schinzel's Hypothesis~H''. Hypothesis~H and Bunyakovsky's conjecture appear only as named propositions passed as explicit arguments, never as axioms. We prove unconditionally that a family of non-constant polynomials with a fixed prime divisor has only finitely many simultaneous prime values. So the closure direction of the draft needs no hypothesis at all. We also prove unconditionally that Bunyakovsky's conjecture holds in degree one, by Dirichlet's theorem, which removes the hypothesis for every single linear polynomial. Under Hypothesis~H we prove the full local--global dichotomy, and that Hypothesis~H implies Bunyakovsky's conjecture. For the prefix system of the draft we prove the elimination identity and uniqueness of the solution whenever its determinant is non-zero, and we prove that the draft's claim that this determinant is always positive is false. No open problem is solved here.
+\end{abstract}
+
+\begin{scopebox}
+\textbf{Status.} Every theorem below is checked by the Lean kernel, uses only the axioms \lean{propext}, \lean{Classical.choice} and \lean{Quot.sound}, and contains no \texttt{sorry}. Theorems marked \emph{conditional} take Schinzel's Hypothesis~H as an explicit premise. That hypothesis is open, so they are not unconditional results. Nothing here proves Hypothesis~H, Bunyakovsky's conjecture in any degree $\ge 2$, or the emptiness of any residual case of the $p^2q$ problem.
+\end{scopebox}
+
+\section{Setting}
+The $p^2q$ jump problem~\cite{FrohmanP2q} asks for odd primes $p\ne q$ and integers $N=p^2q+12$ with
+\[
+\varphi(N)=\varphi(p^2q)+12,\qquad \sigma(N)=\sigma(p^2q)+12 .
+\]
+Here $\varphi(p^2q)=p(p-1)(q-1)$ and $\sigma(p^2q)=(p^2+p+1)(q+1)$. The draft of 30 November 2026 split the remaining cases into a square-free regime with a finite ``box'' of prefixes (Regime~1) and the weak $2$-adic valuation cores of Theorem~E (Regime~3). It then claimed two things: (1)~Regime~1 is unconditionally finite, and (2)~under Schinzel's Hypothesis~H, a polynomial system from Regime~3 has infinitely many prime realizations if and only if it passes every local congruence check. This paper formalizes the parts of that framework that are true and states the corrections.
+
+The Lean development is in the repository \url{https://github.com/BenFrohman/p2q-schinzel-conditional-lean}, namespace \lean{SchinzelP2q}.
+
+\section{The two open hypotheses}
+\begin{definition}
+A family $f_1,\dots,f_m\in\Z[X]$ has a \emph{fixed prime divisor} if there is a prime $\ell$ with $\ell\mid f_1(n)\cdots f_m(n)$ for every integer $n$ (Lean: \lean{HasFixedPrimeDivisor}).
+\end{definition}
+
+\begin{hyp}[Schinzel's Hypothesis~H~\cite{SchinzelSierpinski}; Lean: \lean{SchinzelH}]
+If $f_1,\dots,f_m\in\Z[X]$ are irreducible, have positive leading coefficients, and have no fixed prime divisor, then there are infinitely many natural numbers $n$ such that every $f_i(n)$ is prime.
+\end{hyp}
+
+\begin{hyp}[Bunyakovsky's conjecture~\cite{Bunyakovsky}; Lean: \lean{Bunyakovsky}]
+If $f\in\Z[X]$ is irreducible, has positive leading coefficient, and no prime divides $f(n)$ for every integer $n$, then $f(n)$ is prime for infinitely many natural numbers $n$.
+\end{hyp}
+
+Both are open. Hypothesis~H contains the twin prime conjecture ($f_1=X$, $f_2=X+2$), and no polynomial of degree $\ge2$ is known to take infinitely many prime values. In Lean both are definitions of type \lean{Prop}. A theorem that uses one takes it as a hypothesis \lean{hH : SchinzelH}. There is no \texttt{axiom} declaration anywhere in the repository.
+
+\section{Unconditional results}
+\begin{theorem}[Local obstruction; \lean{fixedDivisor_finite}]\label{thm:obstruction}
+Let $f_1,\dots,f_m\in\Z[X]$ each have degree at least $1$. If the family has a fixed prime divisor, then only finitely many natural numbers $n$ make every $f_i(n)$ a prime.
+\end{theorem}
+\begin{proof}
+Let $\ell$ be the fixed prime divisor. If every $f_i(n)$ is prime, then $\ell$ divides some prime $f_i(n)>0$, so $f_i(n)=\ell$. Hence $n$ is a root of the non-zero polynomial $f_i-\ell$, which has finitely many roots, and there are finitely many indices $i$.
+\end{proof}
+This is the direction of the draft's part~(2) that closes cases. It does not use Hypothesis~H. It gives finiteness, not emptiness: the finitely many exceptional $n$, where some $f_i(n)=\ell$, still have to be checked one by one.
+
+\begin{theorem}[Bunyakovsky's conjecture in degree one; \lean{bunyakovsky_degree_one}]\label{thm:deg1}
+Let $f\in\Z[X]$ have degree $1$ and positive leading coefficient, and suppose that for every prime $\ell$ there is an integer $n$ with $\ell\nmid f(n)$. Then $f(n)$ is prime for infinitely many natural numbers $n$.
+\end{theorem}
+\begin{proof}
+Write $f=aX+b$ with $a>0$. A prime dividing both $a$ and $b$ would divide every value, so $\gcd(a,b)=1$. By Dirichlet's theorem on primes in arithmetic progressions~\cite{Dirichlet}, which Mathlib proves as \lean{Nat.forall_exists_prime_gt_and_zmodEq}~\cite{Mathlib}, there are arbitrarily large primes $p\equiv b\pmod a$, and each is $p=an+b$ with $n$ a natural number that grows with~$p$.
+\end{proof}
+So every appeal to Bunyakovsky's conjecture or Hypothesis~H for a \emph{single linear} polynomial is discharged unconditionally. This includes the case where one unfixed prime factor is parametrized linearly in~$q$ and all other factors are fixed. Two or more linear polynomials at once, such as $n$ and $n+2$, fall under Dickson's conjecture~\cite{Dickson}, which contains the twin prime conjecture and remains open.
+
+\section{Conditional results}
+\begin{theorem}[Conditional on Hypothesis~H; \lean{schinzel_dichotomy}]\label{thm:dichotomy}
+Assume Schinzel's Hypothesis~H. Let $f_1,\dots,f_m\in\Z[X]$ be irreducible, of degree at least $1$, with positive leading coefficients. Then infinitely many natural numbers $n$ make every $f_i(n)$ prime if and only if the family has no fixed prime divisor.
+\end{theorem}
+\begin{proof}
+``If'' is Hypothesis~H. ``Only if'' is \cref{thm:obstruction}, which uses no hypothesis.
+\end{proof}
+
+\begin{proposition}[Hypothesis~H implies Bunyakovsky; \lean{bunyakovsky_of_schinzelH}]\label{prop:hbuny}
+If Schinzel's Hypothesis~H holds, then Bunyakovsky's conjecture holds.
+\end{proposition}
+\begin{proof}
+Apply Hypothesis~H with $m=1$.
+\end{proof}
+
+\section{The prefix system of Regime~1}
+For a prefix $L=(r_1,\dots,r_{k-2})$ put $R=\prod r_i$, $P=\prod(r_i-1)$, $S=\prod(r_i+1)$, and let $u=r_{k-1}r_k$, $v=r_{k-1}+r_k$. For square-free $N=R\,r_{k-1}r_k$ the jump equations become
+\begin{equation}\label{eq:system}
+Ru-p^2q=12,\qquad P(u-v+1)-p(p-1)(q-1)=12,\qquad S(u+v+1)-(p^2+p+1)(q+1)=12 .
+\end{equation}
+Let $\Delta=R\bigl(p(p-1)S+(p^2+p+1)P\bigr)-2p^2PS$.
+
+\begin{theorem}[Elimination identity; \lean{prefix_system_q_identity}]\label{thm:elim}
+For all integers $p,q,u,v$ and every finite list $L$ of integers satisfying \eqref{eq:system},
+\[
+\Delta\, q = R\bigl(P(2S-p^2-p-13)+S(p^2-p-12)\bigr)+24PS .
+\]
+\end{theorem}
+\begin{proof}
+The identity is $2PS$ times the first equation, minus $RS$ times the second, minus $RP$ times the third (\texttt{linear\_combination}).
+\end{proof}
+
+\begin{corollary}[Uniqueness; \lean{prefix_system_unique}]\label{cor:unique}
+If $\Delta\ne0$, $R\ne0$ and $P\ne0$, then \eqref{eq:system} has at most one integer solution $(q,u,v)$.
+\end{corollary}
+
+\begin{remark}[The positivity claim is false; \lean{prefixSysDet_not_always_pos}]
+The draft asserted $\Delta>0$ for every prime $p\ge5$ and every prefix with all $r_i\ge p+2$, and used it to conclude that Regime~1 is unconditionally finite. This is false. For $p=5$ and $L=(23,29,31,37,41,43)$, all prime, $\Delta=-39557110619980800<0$, and Lean proves that the universal claim fails. Uniqueness therefore needs $\Delta\ne0$ as a hypothesis, checked prefix by prefix. The draft's right-hand side for the elimination identity was also wrong; \cref{thm:elim} gives the correct one.
+\end{remark}
+
+\section{Corrections to the draft of 30 November 2026}
+\begin{enumerate}
+\item \emph{Part~(1), ``Regime~1 is unconditionally finite''.} The draft's proof rests on $\Delta\ne0$ for every prefix in the box. That is unproved, and the general positivity claim is false (Remark above). What is proved is \cref{cor:unique}, with $\Delta\ne0$ as an explicit hypothesis. The finiteness of the box itself is not formalized here.
+\item \emph{Part~(2), the closure direction.} ``Every system has a local obstruction $\Rightarrow$ finitely many realizations'' holds \emph{without} Hypothesis~H (\cref{thm:obstruction}). It yields finiteness, not emptiness.
+\item \emph{Part~(2), the existence direction.} Infinitely many realizations of an unobstructed system is exactly the content of Hypothesis~H (\cref{thm:dichotomy}). The Hardy--Littlewood $k$-tuples conjecture is not needed for this qualitative statement.
+\item \emph{Single linear families.} When a residual system consists of one linear polynomial, the hypothesis is removed by \cref{thm:deg1}.
+\item \emph{What is not formalized.} The draft does not list the systems $\mathcal F_E$ of Theorem~E explicitly. Applying \cref{thm:dichotomy} to them, and checking which of them have a fixed prime divisor, is therefore not done in Lean. The Hensel-strip regime (Regime~2) is outside this paper.
+\end{enumerate}
+
+\section{Reproducibility}
+Lean toolchain \texttt{leanprover/lean4:v4.36.0}, Mathlib \texttt{v4.36.0}. Continuous integration rebuilds the package (\texttt{lake build}), scans every tracked Lean file for \texttt{sorry}, \texttt{admit}, \texttt{native\_decide} and \texttt{axiom}, prints the axioms of every theorem, and replays every module through the kernel checker. The Truth Gate (\texttt{scripts/verify-lock.sh}) checks that each theorem above with a Lean name has a lock entry in \texttt{SchinzelP2q/Semantics.lean}. Each entry pairs an independent Lean transcription of the statement printed here with the Lean theorem by a proved equivalence. The commit from which a given PDF was built is recorded in the \texttt{BUILD.txt} file of the CI artifact. To rebuild: \texttt{lake exe cache get \&\& lake build}.
+
+\section*{Acknowledgements}
+Grok AI assisted with drafting and formalization; it is not a co-author.
+
+\section*{Licence, citation and notice}
+This paper is licensed under the Creative Commons Attribution 4.0 International licence (CC~BY~4.0). The Lean code is licensed under the Apache License, Version 2.0 (files \texttt{LICENSE} and \texttt{NOTICE} in the repository). Copyright \copyright\ 2026 Benjamin Stanley Frohman.
+
+\begin{thebibliography}{9}
+\bibitem{Bunyakovsky} V.~Bouniakowsky, Nouveaux th\'eor\`emes relatifs \`a la distinction des nombres premiers et \`a la d\'ecomposition des entiers en facteurs, \emph{M\'em.\ Acad.\ Sc.\ St.\ P\'etersbourg} (6) \textbf{6} (1857), 305--329.
+\bibitem{Dickson} L.~E.~Dickson, A new extension of Dirichlet's theorem on prime numbers, \emph{Messenger of Math.} \textbf{33} (1904), 155--161.
+\bibitem{Dirichlet} P.~G.~L.~Dirichlet, Beweis des Satzes, dass jede unbegrenzte arithmetische Progression \dots\ unendlich viele Primzahlen enth\"alt, \emph{Abh.\ K\"onigl.\ Preuss.\ Akad.\ Wiss.} (1837), 45--81.
+\bibitem{FrohmanP2q} B.~S.~Frohman, Further constraints on totient and divisor-sum jumps of length~12: the form $n=p^2q$, Zenodo, concept DOI \doi{10.5281/zenodo.22713135}.
+\bibitem{Mathlib} The mathlib Community, The Lean mathematical library, \emph{CPP 2020}, 367--381; \url{https://github.com/leanprover-community/mathlib4}.
+\bibitem{SchinzelSierpinski} A.~Schinzel and W.~Sierpi\'nski, Sur certaines hypoth\`eses concernant les nombres premiers, \emph{Acta Arith.} \textbf{4} (1958), 185--208.
+\end{thebibliography}
+\end{document}
