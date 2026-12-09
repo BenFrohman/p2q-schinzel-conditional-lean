@@ -37,7 +37,7 @@ namespace SchinzelP2q.Semantics
 /-- Theorem `thm:obstruction` (unconditional). "Finitely many" is read as "bounded above", and
 "`fᵢ(n)` is a prime" as "`fᵢ(n)` equals a prime natural number".
 @paper: paper/p2q-schinzel-conditional.tex
-@sha256: c3eb4b1aadd2b24f80bb6fa51e486c154f09c8cda0ac1d843a87f759bfa4fe28
+@sha256: deb5d95746d01dadea18dd0bc998dcb1e9908fe83004e7af2d867b410f842dbb
 @quote: "Let $f_1,\dots,f_m\in\Z[X]$ each have degree at least $1$. If the family has a fixed prime divisor, then only finitely many natural numbers $n$ make every $f_i(n)$ a prime."
 @quote: "has a \emph{fixed prime divisor} if there is a prime $\ell$ with $\ell\mid f_1(n)\cdots f_m(n)$ for every integer $n$" -/
 def paper_claim_obstruction : Prop :=
@@ -48,7 +48,7 @@ def paper_claim_obstruction : Prop :=
 /-- Theorem `thm:dichotomy` (conditional). Hypothesis H, written out in full, is the first premise.
 "Infinitely many" is read as "above every bound".
 @paper: paper/p2q-schinzel-conditional.tex
-@sha256: c3eb4b1aadd2b24f80bb6fa51e486c154f09c8cda0ac1d843a87f759bfa4fe28
+@sha256: deb5d95746d01dadea18dd0bc998dcb1e9908fe83004e7af2d867b410f842dbb
 @quote: "Assume Schinzel's Hypothesis~H. Let $f_1,\dots,f_m\in\Z[X]$ be irreducible, of degree at least $1$, with positive leading coefficients. Then infinitely many natural numbers $n$ make every $f_i(n)$ prime if and only if the family has no fixed prime divisor."
 @quote: "If $f_1,\dots,f_m\in\Z[X]$ are irreducible, have positive leading coefficients, and have no fixed prime divisor, then there are infinitely many natural numbers $n$ such that every $f_i(n)$ is prime."
 @quote: "has a \emph{fixed prime divisor} if there is a prime $\ell$ with $\ell\mid f_1(n)\cdots f_m(n)$ for every integer $n$" -/
@@ -65,7 +65,7 @@ def paper_claim_dichotomy : Prop :=
 /-- Proposition `prop:hbuny` (conditional). Both Hypothesis H and Bunyakovsky's conjecture are
 written out in full.
 @paper: paper/p2q-schinzel-conditional.tex
-@sha256: c3eb4b1aadd2b24f80bb6fa51e486c154f09c8cda0ac1d843a87f759bfa4fe28
+@sha256: deb5d95746d01dadea18dd0bc998dcb1e9908fe83004e7af2d867b410f842dbb
 @quote: "If Schinzel's Hypothesis~H holds, then Bunyakovsky's conjecture holds."
 @quote: "If $f_1,\dots,f_m\in\Z[X]$ are irreducible, have positive leading coefficients, and have no fixed prime divisor, then there are infinitely many natural numbers $n$ such that every $f_i(n)$ is prime."
 @quote: "If $f\in\Z[X]$ is irreducible, has positive leading coefficient, and no prime divides $f(n)$ for every integer $n$, then $f(n)$ is prime for infinitely many natural numbers $n$." -/
@@ -80,7 +80,7 @@ def paper_claim_hbuny : Prop :=
 
 /-- Theorem `thm:deg1` (unconditional).
 @paper: paper/p2q-schinzel-conditional.tex
-@sha256: c3eb4b1aadd2b24f80bb6fa51e486c154f09c8cda0ac1d843a87f759bfa4fe28
+@sha256: deb5d95746d01dadea18dd0bc998dcb1e9908fe83004e7af2d867b410f842dbb
 @quote: "Let $f\in\Z[X]$ have degree $1$ and positive leading coefficient, and suppose that for every prime $\ell$ there is an integer $n$ with $\ell\nmid f(n)$. Then $f(n)$ is prime for infinitely many natural numbers $n$." -/
 def paper_claim_deg1 : Prop :=
   ∀ f : Polynomial ℤ, f.natDegree = 1 → 0 < f.leadingCoeff →
@@ -89,7 +89,7 @@ def paper_claim_deg1 : Prop :=
 
 /-- Theorem `thm:elim` (unconditional), with `R`, `P`, `S` and `Δ` written out.
 @paper: paper/p2q-schinzel-conditional.tex
-@sha256: c3eb4b1aadd2b24f80bb6fa51e486c154f09c8cda0ac1d843a87f759bfa4fe28
+@sha256: deb5d95746d01dadea18dd0bc998dcb1e9908fe83004e7af2d867b410f842dbb
 @quote: "For all integers $p,q,u,v$ and every finite list $L$ of integers satisfying \eqref{eq:system},"
 @quote: "Ru-p^2q=12,\qquad P(u-v+1)-p(p-1)(q-1)=12,\qquad S(u+v+1)-(p^2+p+1)(q+1)=12 ."
 @quote: "Let $\Delta=R\bigl(p(p-1)S+(p^2+p+1)P\bigr)-2p^2PS$."
@@ -108,7 +108,7 @@ def paper_claim_elim : Prop :=
 
 /-- Corollary `cor:unique` (unconditional): two integer solutions of the system coincide.
 @paper: paper/p2q-schinzel-conditional.tex
-@sha256: c3eb4b1aadd2b24f80bb6fa51e486c154f09c8cda0ac1d843a87f759bfa4fe28
+@sha256: deb5d95746d01dadea18dd0bc998dcb1e9908fe83004e7af2d867b410f842dbb
 @quote: "If $\Delta\ne0$, $R\ne0$ and $P\ne0$, then \eqref{eq:system} has at most one integer solution $(q,u,v)$."
 @quote: "Ru-p^2q=12,\qquad P(u-v+1)-p(p-1)(q-1)=12,\qquad S(u+v+1)-(p^2+p+1)(q+1)=12 ."
 @quote: "Let $\Delta=R\bigl(p(p-1)S+(p^2+p+1)P\bigr)-2p^2PS$." -/
