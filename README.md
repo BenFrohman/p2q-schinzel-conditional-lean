@@ -17,6 +17,8 @@ under Schinzel's Hypothesis H" for the residual cases of the p²q jump problem
 (φ(N) = φ(p²q) + 12, σ(N) = σ(p²q) + 12, N = p²q + 12; concept DOI
 [10.5281/zenodo.22713135](https://doi.org/10.5281/zenodo.22713135)).
 
+**Paper DOI:** [10.5281/zenodo.25019549](https://doi.org/10.5281/zenodo.25019549) (concept DOI [10.5281/zenodo.25019548](https://doi.org/10.5281/zenodo.25019548)).
+
 ## What is proved
 
 | Lean theorem | Status | Statement |

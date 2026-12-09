@@ -11,3 +11,8 @@ authors:
 license: Apache-2.0
 repository-code: "https://github.com/BenFrohman/p2q-schinzel-conditional-lean"
 url: "https://github.com/BenFrohman/p2q-schinzel-conditional-lean"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25019549"
+    description: "Zenodo record of the paper"
+doi: "10.5281/zenodo.25019549"
