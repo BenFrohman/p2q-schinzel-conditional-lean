@@ -1,0 +1,18 @@
+Conditional Closure under Schinzel's Hypothesis H for the p^2 q jump residuals (Lean 4)
+Copyright (c) 2026 Benjamin Stanley Frohman
+
+This product was created by Benjamin Stanley Frohman
+(ORCID https://orcid.org/0009-0006-7068-3718), Independent Researcher, Texas, United States.
+
+The Lean code is licensed under the Apache License, Version 2.0 (see LICENSE).
+Papers and manuscripts accompanying this repository are licensed under the
+Creative Commons Attribution 4.0 International License (CC-BY-4.0).
+
+Schinzel's Hypothesis H and Bunyakovsky's conjecture are open problems. They appear in this work only
+as named hypotheses; nothing here proves them (except Bunyakovsky's conjecture in degree one, which is
+Dirichlet's theorem).
+
+If you use this work, please cite it:
+  Benjamin Stanley Frohman, "Conditional Closure under Schinzel's Hypothesis H for the Residual Cases
+  of the p^2 q Jump Problem", https://github.com/BenFrohman/p2q-schinzel-conditional-lean
+  (see CITATION.cff).
