@@ -1,0 +1,122 @@
+{
+  "schema": 2,
+  "repo": "BenFrohman/p2q-schinzel-conditional-lean",
+  "toolchain": "leanprover/lean4:v4.36.0",
+  "semantics": "SchinzelP2q/Semantics.lean",
+  "generatedAtCommit": "unknown",
+  "approval": {
+    "status": "PENDING AUTHOR APPROVAL",
+    "approver": "Benjamin Stanley Frohman (ORCID 0009-0006-7068-3718)",
+    "note": "Every paper_claim transcription awaits the author's sign-off (TRUTH_GATE.md). The kernel certifies only that the Lean development inhabits the locked, independently transcribed statements."
+  },
+  "standard_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "paper": {
+    "path": "paper/p2q-schinzel-conditional.tex",
+    "sha256": "c04fec64abfe338591c598f56b8c41dd5328097b7c2925ae8566451823dc5306"
+  },
+  "openHypotheses": {
+    "SchinzelP2q.SchinzelH": "Schinzel's Hypothesis H (open). Named Prop, explicit premise, never an axiom.",
+    "SchinzelP2q.Bunyakovsky": "Bunyakovsky's conjecture (open in degree >= 2; degree 1 proved: bunyakovsky_degree_one)."
+  },
+  "transcriptionRegionSha256": "926fbea83a9adf62f77693e7f3a55043ab78aeb5a97350c00736be75f6eb6e30",
+  "entries": [
+    {
+      "id": "obstruction",
+      "leanTheorem": "SchinzelP2q.fixedDivisor_finite",
+      "publicTheorem": "SchinzelP2q.Semantics.fixedDivisor_finite_locked",
+      "paperLabel": "thm:obstruction",
+      "status": "Proved outright, no hypotheses. A fixed prime divisor forces finitely many simultaneous prime values (finiteness, not emptiness).",
+      "quotes": [
+        "Let $f_1,\\dots,f_m\\in\\Z[X]$ each have degree at least $1$. If the family has a fixed prime divisor, then only finitely many natural numbers $n$ make every $f_i(n)$ a prime.",
+        "has a \\emph{fixed prime divisor} if there is a prime $\\ell$ with $\\ell\\mid f_1(n)\\cdots f_m(n)$ for every integer $n$"
+      ],
+      "paperClaimSha256": "1b7862890f48de6bf04abb9fe26e50a63bd78f39674a8c220def2be159fd17f7",
+      "formalClaimSha256": "265e28f3099ab7562cc5fa91c9a449abe147f5699842e1b1376520ef56c93881",
+      "correspondenceSha256": "a8b35ddab2c97af53b5f4450affec0a7db777b8e4b0d054e22f2832032dccb34",
+      "publicTheoremSha256": "936a802a34174b59e0e30b662283d849e3aa62a27d8acf22357d4118033f0b59"
+    },
+    {
+      "id": "deg1",
+      "leanTheorem": "SchinzelP2q.bunyakovsky_degree_one",
+      "publicTheorem": "SchinzelP2q.Semantics.bunyakovsky_degree_one_locked",
+      "paperLabel": "thm:deg1",
+      "status": "Proved outright from Dirichlet's theorem (Mathlib Nat.forall_exists_prime_gt_and_zmodEq): Bunyakovsky's conjecture holds in degree one. Discharges H/Bunyakovsky for any single linear polynomial.",
+      "quotes": [
+        "Let $f\\in\\Z[X]$ have degree $1$ and positive leading coefficient, and suppose that for every prime $\\ell$ there is an integer $n$ with $\\ell\\nmid f(n)$. Then $f(n)$ is prime for infinitely many natural numbers $n$."
+      ],
+      "paperClaimSha256": "bf6574e47e37aec5b7e06bfe9e890a1be77e9bcc64ab4a8a8818f511bd39867d",
+      "formalClaimSha256": "4f9bf4698057567812e64b121084e41762b9f3edc5dfe1a4fea64ade702c9451",
+      "correspondenceSha256": "f0c9f616f569e13afecea3be11ce9868cf753bab64b6a2ec3187c64d31e9dea5",
+      "publicTheoremSha256": "147787d15256657fc6a4a8528297c815296eb2101d1fd7cdc9c363c5e45cc13b"
+    },
+    {
+      "id": "dichotomy",
+      "leanTheorem": "SchinzelP2q.schinzel_dichotomy",
+      "publicTheorem": "SchinzelP2q.Semantics.schinzel_dichotomy_locked",
+      "paperLabel": "thm:dichotomy",
+      "status": "CONDITIONAL on Schinzel's Hypothesis H (open), an explicit premise on both sides. The 'only if' direction is the unconditional obstruction theorem.",
+      "quotes": [
+        "Assume Schinzel's Hypothesis~H. Let $f_1,\\dots,f_m\\in\\Z[X]$ be irreducible, of degree at least $1$, with positive leading coefficients. Then infinitely many natural numbers $n$ make every $f_i(n)$ prime if and only if the family has no fixed prime divisor.",
+        "If $f_1,\\dots,f_m\\in\\Z[X]$ are irreducible, have positive leading coefficients, and have no fixed prime divisor, then there are infinitely many natural numbers $n$ such that every $f_i(n)$ is prime.",
+        "has a \\emph{fixed prime divisor} if there is a prime $\\ell$ with $\\ell\\mid f_1(n)\\cdots f_m(n)$ for every integer $n$"
+      ],
+      "paperClaimSha256": "2902c11a452587da629024119b4bc7dd72151c3ad370f7c97137cb77c283efd0",
+      "formalClaimSha256": "9494f6540fa94a5389cffe82c4500d0068ebf456d77bac1632d4bc295aaa8a60",
+      "correspondenceSha256": "6294dfe402c4ebac25e9f901ca6cf70b5601eda19cd0daa5c881ed20d1f1c4d4",
+      "publicTheoremSha256": "0f0dc15dc3d8882195bd32830d7912da7eaf6e613b60262d7a3953761a3135b3"
+    },
+    {
+      "id": "hbuny",
+      "leanTheorem": "SchinzelP2q.bunyakovsky_of_schinzelH",
+      "publicTheorem": "SchinzelP2q.Semantics.bunyakovsky_of_schinzelH_locked",
+      "paperLabel": "prop:hbuny",
+      "status": "CONDITIONAL: Hypothesis H implies Bunyakovsky's conjecture. Both are open; neither is proved.",
+      "quotes": [
+        "If Schinzel's Hypothesis~H holds, then Bunyakovsky's conjecture holds.",
+        "If $f_1,\\dots,f_m\\in\\Z[X]$ are irreducible, have positive leading coefficients, and have no fixed prime divisor, then there are infinitely many natural numbers $n$ such that every $f_i(n)$ is prime.",
+        "If $f\\in\\Z[X]$ is irreducible, has positive leading coefficient, and no prime divides $f(n)$ for every integer $n$, then $f(n)$ is prime for infinitely many natural numbers $n$."
+      ],
+      "paperClaimSha256": "b7cdaa8fbabe50abf8cb7918af8c8426a10a478c1024a885efa24e29fd3b98b4",
+      "formalClaimSha256": "c97d78d7a79457518f58ee7be916ecb4996bd2ff5391dcf11dde21eed539a2a1",
+      "correspondenceSha256": "c86fa33f765ce6c7e3e1cf55a8b7b85b68d6c0ce99f75554cc647aa397fad9ef",
+      "publicTheoremSha256": "2a9bc67d80c9e628341d3c9866c601bf116b133aea108b786b2cd6d6f51cc438"
+    },
+    {
+      "id": "elim",
+      "leanTheorem": "SchinzelP2q.prefix_system_q_identity",
+      "publicTheorem": "SchinzelP2q.Semantics.prefix_system_q_identity_locked",
+      "paperLabel": "thm:elim",
+      "status": "Proved outright: elimination identity of the prefix system (linear_combination).",
+      "quotes": [
+        "For all integers $p,q,u,v$ and every finite list $L$ of integers satisfying \\eqref{eq:system},",
+        "Ru-p^2q=12,\\qquad P(u-v+1)-p(p-1)(q-1)=12,\\qquad S(u+v+1)-(p^2+p+1)(q+1)=12 .",
+        "Let $\\Delta=R\\bigl(p(p-1)S+(p^2+p+1)P\\bigr)-2p^2PS$.",
+        "\\Delta\\, q = R\\bigl(P(2S-p^2-p-13)+S(p^2-p-12)\\bigr)+24PS ."
+      ],
+      "paperClaimSha256": "e43f0938e21804984070548818db3b776b11607eeec6217b7c2fb77310df0bf3",
+      "formalClaimSha256": "e84a6d80c4313bb51e87c17a3d2e0e3643b5d073fa5a3a440342cf52a4c4e5b0",
+      "correspondenceSha256": "62b7e2608458e7f9db9936d4941c32b8fbf360575341951866281a17a7991ab3",
+      "publicTheoremSha256": "9e3b980e6098282521b47441971727a944540bd9d4a823d2c59ac8f06e803434"
+    },
+    {
+      "id": "unique",
+      "leanTheorem": "SchinzelP2q.prefix_system_unique",
+      "publicTheorem": "SchinzelP2q.Semantics.prefix_system_unique_locked",
+      "paperLabel": "cor:unique",
+      "status": "Proved outright, with the determinant Delta != 0, R != 0, P != 0 as explicit hypotheses. The draft's claim Delta > 0 is false (prefixSysDet_not_always_pos).",
+      "quotes": [
+        "If $\\Delta\\ne0$, $R\\ne0$ and $P\\ne0$, then \\eqref{eq:system} has at most one integer solution $(q,u,v)$.",
+        "Ru-p^2q=12,\\qquad P(u-v+1)-p(p-1)(q-1)=12,\\qquad S(u+v+1)-(p^2+p+1)(q+1)=12 .",
+        "Let $\\Delta=R\\bigl(p(p-1)S+(p^2+p+1)P\\bigr)-2p^2PS$."
+      ],
+      "paperClaimSha256": "86683d16b8faba991b07275e53755138199f0268843a8c82298b9583a8143bb5",
+      "formalClaimSha256": "924b5f87ded328866a0999a85d21e4147a74223e776a7184e28023e4f6ba596e",
+      "correspondenceSha256": "61cc4dadf41c52cd03d9dfe4ea4f884c6ef2f5142fea4271a8ee55e9cbefe1d4",
+      "publicTheoremSha256": "83c3f40348d2d3908351f069d818403c3e66c41287ad921db5ae8ac2041a0fea"
+    }
+  ]
+}
