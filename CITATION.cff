@@ -13,6 +13,12 @@ repository-code: "https://github.com/BenFrohman/p2q-schinzel-conditional-lean"
 url: "https://github.com/BenFrohman/p2q-schinzel-conditional-lean"
 identifiers:
   - type: doi
-    value: "10.5281/zenodo.25019549"
-    description: "Zenodo record of the paper"
-doi: "10.5281/zenodo.25019549"
+    value: "10.5281/zenodo.25062745"
+    description: "Zenodo record of the paper (current version, reserved on the unpublished v1.0.2 draft)"
+  - type: doi
+    value: "10.5281/zenodo.25019548"
+    description: "Zenodo concept DOI (all versions) of the paper"
+  - type: doi
+    value: "10.5281/zenodo.25062316"
+    description: "Zenodo previous version v1.0.1 (2026-12-10) of the paper"
+doi: "10.5281/zenodo.25062745"

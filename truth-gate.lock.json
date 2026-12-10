@@ -20,13 +20,13 @@
   ],
   "paper": {
     "path": "paper/p2q-schinzel-conditional.tex",
-    "sha256": "deb5d95746d01dadea18dd0bc998dcb1e9908fe83004e7af2d867b410f842dbb"
+    "sha256": "10f1658a82388be3eb7db40cd04463274ed2f0444f3dcd3e52d2c7da7edc8b93"
   },
   "openHypotheses": {
     "SchinzelP2q.SchinzelH": "Schinzel's Hypothesis H (open). Named Prop, explicit premise, never an axiom.",
     "SchinzelP2q.Bunyakovsky": "Bunyakovsky's conjecture (open in degree >= 2; degree 1 proved: bunyakovsky_degree_one)."
   },
-  "transcriptionRegionSha256": "3cb9952047b222b935ffd4d6b43cf28cc9ab1ea6c830575f19ab5dc59ff4e43b",
+  "transcriptionRegionSha256": "7300c473f019f06191c22cd0b52942ce0c36f41724e68854bdfdfc63fbd430a8",
   "entries": [
     {
       "id": "obstruction",
