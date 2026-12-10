@@ -17,7 +17,7 @@ under Schinzel's Hypothesis H" for the residual cases of the p²q jump problem
 (φ(N) = φ(p²q) + 12, σ(N) = σ(p²q) + 12, N = p²q + 12; concept DOI
 [10.5281/zenodo.22713135](https://doi.org/10.5281/zenodo.22713135)).
 
-**Paper DOI:** [10.5281/zenodo.25019549](https://doi.org/10.5281/zenodo.25019549) (concept DOI [10.5281/zenodo.25019548](https://doi.org/10.5281/zenodo.25019548)).
+**Paper DOI:** [10.5281/zenodo.25062745](https://doi.org/10.5281/zenodo.25062745) (reserved on the unpublished v1.0.2 draft; concept DOI [10.5281/zenodo.25019548](https://doi.org/10.5281/zenodo.25019548); previous version v1.0.1, published 2026-12-10: [10.5281/zenodo.25062316](https://doi.org/10.5281/zenodo.25062316)).
 
 ## What is proved
 
