@@ -8,16 +8,14 @@
 **Author:** Benjamin Stanley Frohman, Independent Researcher, Texas, United States ·
 ORCID [0009-0006-7068-3718](https://orcid.org/0009-0006-7068-3718)
 
-> **Conditional result.** Schinzel's Hypothesis H and Bunyakovsky's conjecture are open problems. Here they
-> are named propositions (`SchinzelH`, `Bunyakovsky`) passed as explicit hypotheses, never axioms. Nothing in
-> this repository proves them, and nothing here closes any residual case of the p²q problem.
+In this formalization, Schinzel's Hypothesis H and Bunyakovsky's conjecture are open problems represented as named propositions (`SchinzelH`, `Bunyakovsky`) passed as explicit hypotheses rather than axioms.
 
 Formalization of the framework of the 30 November 2026 draft "Finite Box Reduction and Conditional Closure
 under Schinzel's Hypothesis H" for the residual cases of the p²q jump problem
 (φ(N) = φ(p²q) + 12, σ(N) = σ(p²q) + 12, N = p²q + 12; concept DOI
 [10.5281/zenodo.22713135](https://doi.org/10.5281/zenodo.22713135)).
 
-**Paper DOI:** [10.5281/zenodo.25062745](https://doi.org/10.5281/zenodo.25062745) (version 1.0.2, published on Zenodo 2026-12-10; concept DOI [10.5281/zenodo.25019548](https://doi.org/10.5281/zenodo.25019548); previous version v1.0.1, published 2026-12-10: [10.5281/zenodo.25062316](https://doi.org/10.5281/zenodo.25062316)).
+**Paper DOI:** [10.5281/zenodo.25373396](https://doi.org/10.5281/zenodo.25373396) (version 1.0.3, 2026-12-18; concept DOI [10.5281/zenodo.25019548](https://doi.org/10.5281/zenodo.25019548); previous version v1.0.2: [10.5281/zenodo.25062745](https://doi.org/10.5281/zenodo.25062745)).
 
 ## What is proved
 

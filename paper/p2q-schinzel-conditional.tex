@@ -13,22 +13,18 @@
 \begin{document}
 \thispagestyle{plain}
 \begin{center}
-{\small\scshape\color{blue!50!black} Conditional result --- Schinzel's Hypothesis~H and Bunyakovsky's conjecture remain open\par}\vspace{10pt}
 {\LARGE\bfseries Conditional Closure under Schinzel's Hypothesis~H\\ for the Residual Cases of the $p^2q$ Jump Problem\par}\vspace{6pt}
 {\large\itshape A Lean~4 formalization: what holds unconditionally, what is conditional, and what is false\par}\vspace{12pt}
 {\large\scshape Benjamin Stanley Frohman\par}\vspace{2pt}
 {\small ORCID \href{https://orcid.org/0009-0006-7068-3718}{0009-0006-7068-3718}\quad$\cdot$\quad Independent Researcher, Texas, United States\par}\vspace{2pt}
-{\small 9 December 2026\par}
-{\small DOI \doi{10.5281/zenodo.25062745}\par}
+{\small Version 1.0.3 $\cdot$ 18 December 2026\par}
+{\small DOI \doi{10.5281/zenodo.25373396}\par}
 \end{center}
 
 \begin{abstract}
 The residual cases of the $p^2q$ jump problem reduce to asking when finitely many integer polynomials take prime values simultaneously. This is the subject of Schinzel's Hypothesis~H, and for a single polynomial of Bunyakovsky's conjecture. Both are open. We formalize in Lean~4 and Mathlib the framework of the author's draft of 30 November 2026, ``Finite Box Reduction and Conditional Closure under Schinzel's Hypothesis~H''. Hypothesis~H and Bunyakovsky's conjecture appear only as named propositions passed as explicit arguments, never as axioms. We prove unconditionally that a family of non-constant polynomials with a fixed prime divisor has only finitely many simultaneous prime values. So the closure direction of the draft needs no hypothesis at all. We also prove unconditionally that Bunyakovsky's conjecture holds in degree one, by Dirichlet's theorem, which removes the hypothesis for every single linear polynomial. Under Hypothesis~H we prove the full local--global dichotomy, and that Hypothesis~H implies Bunyakovsky's conjecture. For the prefix system of the draft we prove the elimination identity and uniqueness of the solution whenever its determinant is non-zero, and we prove that the draft's claim that this determinant is always positive is false. No open problem is solved here.
 \end{abstract}
 
-\begin{scopebox}
-\textbf{Status.} Every theorem below is checked by the Lean kernel, uses only the axioms \lean{propext}, \lean{Classical.choice} and \lean{Quot.sound}, and contains no \texttt{sorry}. Theorems marked \emph{conditional} take Schinzel's Hypothesis~H as an explicit premise. That hypothesis is open, so they are not unconditional results. Nothing here proves Hypothesis~H, Bunyakovsky's conjecture in any degree $\ge 2$, or the emptiness of any residual case of the $p^2q$ problem.
-\end{scopebox}
 
 \section{Setting}
 The $p^2q$ jump problem~\cite{FrohmanP2q} asks for odd primes $p\ne q$ and integers $N=p^2q+12$ with
