@@ -1,5 +1,7 @@
 # Conditional Closure under Schinzel's Hypothesis H (p²q jump residuals) — Lean 4
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25373396.svg)](https://doi.org/10.5281/zenodo.25373396)
+
 [![Lean CI](https://github.com/BenFrohman/p2q-schinzel-conditional-lean/actions/workflows/lean.yml/badge.svg)](https://github.com/BenFrohman/p2q-schinzel-conditional-lean/actions/workflows/lean.yml)
 [![Kernel certificate](https://github.com/BenFrohman/p2q-schinzel-conditional-lean/actions/workflows/kernel-certificate.yml/badge.svg)](https://github.com/BenFrohman/p2q-schinzel-conditional-lean/actions/workflows/kernel-certificate.yml)
 [![Truth Gate](https://github.com/BenFrohman/p2q-schinzel-conditional-lean/actions/workflows/truth-gate.yml/badge.svg)](https://github.com/BenFrohman/p2q-schinzel-conditional-lean/actions/workflows/truth-gate.yml)
@@ -50,3 +52,7 @@ Mathlib `v4.36.0`. Rebuild: `lake exe cache get && lake build`.
 ## Licence
 
 Lean code: Apache-2.0 (`LICENSE`). Paper: CC BY 4.0. See `NOTICE` and `CITATION.cff`.
+
+## Citation
+
+Please cite [CITATION.cff](CITATION.cff) and the published Zenodo record: [10.5281/zenodo.25373396](https://doi.org/10.5281/zenodo.25373396).
